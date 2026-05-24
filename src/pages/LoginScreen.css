@@ -1,0 +1,179 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+.login-screen {
+  width: 100vw;
+  height: 100vh;
+  background: #020a02;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 65, 0.015) 2px,
+    rgba(0, 255, 65, 0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.login-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  max-width: 620px;
+  padding: 20px;
+}
+
+.login-ascii {
+  text-align: center;
+}
+
+.ascii-art {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: #00ff41;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
+  line-height: 1.3;
+  white-space: pre;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 0 8px rgba(0, 255, 65, 0.4); }
+  50%       { text-shadow: 0 0 18px rgba(0, 255, 65, 0.7), 0 0 30px rgba(0, 255, 65, 0.2); }
+}
+
+.ascii-sub {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  letter-spacing: 6px;
+  color: #00ccff;
+  margin-top: 8px;
+  opacity: 0.8;
+}
+
+.boot-log {
+  width: 100%;
+  max-height: 180px;
+  overflow: hidden;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  line-height: 1.7;
+  background: #010601;
+  border: 1px solid #002508;
+  padding: 10px 14px;
+}
+
+.boot-line { white-space: pre; }
+.bl-dim     { color: #2a5a2a; }
+.bl-success { color: #00ff41; }
+.bl-warn    { color: #ffcc00; }
+.bl-info    { color: #00cc33; }
+.bl-error   { color: #ff0040; }
+
+.boot-cursor {
+  color: #00ff41;
+  animation: blink 0.8s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.login-box {
+  width: 100%;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  animation: fadeUp 0.4s ease;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.login-box-header,
+.login-box-footer {
+  color: #00cc33;
+  font-size: 12px;
+}
+
+.login-box-body {
+  border-left: 1px solid #00cc33;
+  border-right: 1px solid #00cc33;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #020a02;
+}
+
+.login-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.login-label {
+  color: #2a6a2a;
+  flex-shrink: 0;
+  width: 80px;
+}
+
+.login-val {
+  color: #00cc33;
+}
+
+.login-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #003a10;
+  outline: none;
+  color: #00ff41;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  flex: 1;
+  padding: 2px 4px;
+  caret-color: #00ff41;
+}
+.login-input::placeholder { color: #1a3a1a; }
+.login-input:focus { border-bottom-color: #00ff41; }
+
+.login-btn {
+  margin-top: 16px;
+  width: 100%;
+  background: transparent;
+  border: 1px solid #00cc33;
+  color: #00ff41;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  padding: 12px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: all 0.2s;
+}
+.login-btn:hover:not(:disabled) {
+  background: #0a1f0a;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+}
+.login-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.login-warning {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 9px;
+  color: #1a3a1a;
+  letter-spacing: 1px;
+}

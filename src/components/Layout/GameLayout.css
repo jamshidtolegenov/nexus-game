@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+.game-layout {
+  display: grid;
+  grid-template-columns: 210px 1fr 240px;
+  grid-template-rows: 46px 1fr 26px;
+  grid-template-areas:
+    "top    top    top"
+    "left   center right"
+    "status status status";
+  width: 100vw;
+  height: 100vh;
+  background: #001008;
+  gap: 1px;
+  overflow: hidden;
+}
+
+.gl-topbar    { grid-area: top; }
+.gl-left      { grid-area: left;   overflow: hidden; }
+.gl-center    { grid-area: center; overflow: hidden; position: relative; }
+.gl-right     { grid-area: right;  overflow: hidden; }
+.gl-statusbar { grid-area: status; }
+
+/* Responsive: collapse left panel on small screens */
+@media (max-width: 900px) {
+  .game-layout {
+    grid-template-columns: 170px 1fr 200px;
+  }
+}
+@media (max-width: 700px) {
+  .game-layout {
+    grid-template-columns: 0px 1fr 0px;
+    grid-template-areas:
+      "top    top    top"
+      "center center center"
+      "status status status";
+  }
+  .gl-left, .gl-right { display: none; }
+}

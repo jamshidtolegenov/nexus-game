@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+.terminal {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #020a02;
+  cursor: text;
+  position: relative;
+}
+
+.terminal-output {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 16px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.75;
+  word-break: break-word;
+}
+
+.terminal-output::-webkit-scrollbar { width: 4px; }
+.terminal-output::-webkit-scrollbar-track { background: #010601; }
+.terminal-output::-webkit-scrollbar-thumb { background: #003a10; border-radius: 2px; }
+
+.term-line {
+  animation: lineIn 0.08s ease;
+  white-space: pre-wrap;
+  min-height: 1.2em;
+}
+
+@keyframes lineIn {
+  from { opacity: 0; transform: translateX(-3px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* line types */
+.t-cmd     { color: #00ccff; }
+.t-info    { color: #00cc33; }
+.t-success { color: #00ff41; }
+.t-warn    { color: #ffcc00; }
+.t-error   { color: #ff0040; }
+.t-dim     { color: #2a6a2a; }
+.t-cyan    { color: #00ffcc; }
+.t-art     { color: #004d14; font-size: 10px; letter-spacing: 1px; }
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 14px;
+  border-top: 1px solid #003010;
+  background: #040f04;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.term-prompt {
+  color: #00ccff;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.term-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #00ff41;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12.5px;
+  flex: 1;
+  caret-color: transparent;
+}
+
+.term-input::placeholder { color: #1a5a1a; }
+
+.cursor-blink {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: #00ff41;
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}

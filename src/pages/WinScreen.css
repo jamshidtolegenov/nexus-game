@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+.win-screen {
+  width: 100vw;
+  height: 100vh;
+  background: #020a02;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.win-scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px,
+    rgba(0,255,65,0.015) 2px, rgba(0,255,65,0.015) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.win-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.win-log {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  line-height: 1.9;
+  min-height: 300px;
+}
+
+.win-line { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateX(-4px); } to { opacity:1; transform:none; } }
+
+.wl-dim     { color: #2a5a2a; }
+.wl-info    { color: #00cc33; }
+.wl-success { color: #00ff41; }
+.wl-warn    { color: #ffcc00; }
+.wl-cyan    {
+  color: #00ccff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 12px rgba(0,204,255,0.5);
+}
+.wl-big {
+  color: #00ff41;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px rgba(0,255,65,0.6);
+  animation: bigPulse 2s ease-in-out infinite;
+}
+@keyframes bigPulse {
+  0%,100% { text-shadow: 0 0 20px rgba(0,255,65,0.6); }
+  50%     { text-shadow: 0 0 40px rgba(0,255,65,0.9), 0 0 60px rgba(0,255,65,0.3); }
+}
+
+.win-stats {
+  background: #040f04;
+  border: 1px solid #00cc33;
+  padding: 20px;
+  font-family: 'Share Tech Mono', monospace;
+  animation: fadeUp 0.5s ease;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(10px); }
+  to   { opacity:1; transform:none; }
+}
+
+.ws-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #00ccff;
+  margin-bottom: 14px;
+}
+
+.ws-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #002508;
+  font-size: 12px;
+  color: #00cc33;
+}
+.ws-row span:first-child { color: #2a6a2a; }
+
+.win-btn {
+  margin-top: 18px;
+  width: 100%;
+  background: transparent;
+  border: 1px solid #00cc33;
+  color: #00ff41;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  padding: 12px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: all 0.2s;
+}
+.win-btn:hover {
+  background: #0a1f0a;
+  box-shadow: 0 0 20px rgba(0,255,65,0.2);
+}

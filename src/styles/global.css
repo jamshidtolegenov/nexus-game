@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: #020a02;
+  color: #00cc33;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar       { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #010601; }
+::-webkit-scrollbar-thumb { background: #003010; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #005020; }
+
+/* Selection */
+::selection {
+  background: rgba(0, 255, 65, 0.2);
+  color: #00ff41;
+}
+
+/* CRT scanline overlay on entire app */
+#root::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 65, 0.012) 2px,
+    rgba(0, 255, 65, 0.012) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Utility: art line type */
+.t-art {
+  color: #004d14;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+/* Glitch animation for trace detection */
+@keyframes glitch {
+  0%          { transform: none; filter: none; }
+  10%         { transform: translateX(-3px) skewX(-1deg); filter: hue-rotate(70deg); }
+  20%         { transform: translateX(3px)  skewX(1deg);  filter: hue-rotate(-70deg); }
+  30%         { transform: translateX(-2px); filter: brightness(1.4); }
+  40%         { transform: translateX(2px); }
+  50%         { transform: translateX(-1px) skewX(-0.5deg); filter: hue-rotate(30deg); }
+  100%        { transform: none; filter: none; }
+}
+
+.glitch-active {
+  animation: glitch 0.4s linear;
+}
